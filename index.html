@@ -89,7 +89,7 @@ nav{position:fixed;inset:auto 0 0;background:var(--deep);border-top:1px solid va
 nav .wrap{display:flex;justify-content:space-between;padding:0 8px;max-width:560px}nav button{flex:1 1 auto;min-height:62px;border:0;background:none;font-weight:700;font-size:clamp(13px,3.7vw,15px);white-space:nowrap;color:var(--soft);border-top:4px solid transparent;padding:0}nav button.on{color:var(--peach);border-color:var(--peach)}
 #timer{position:fixed;inset:auto 0 calc(66px + env(safe-area-inset-bottom,0px));z-index:6}#timer>div{background:var(--ink);color:var(--dark);border-radius:16px;padding:10px 12px;display:flex;align-items:center;gap:10px;max-width:788px;margin:auto;box-shadow:0 8px 24px #0007}
 #timer .num{font-size:38px;min-width:92px;font-variant-numeric:tabular-nums}#tl{flex:1;font-weight:700;font-size:15px;line-height:1.2}#timer .btn{padding:6px 11px;min-height:44px;background:var(--dark);border:0;color:var(--ink)}
-@media(max-width:430px){#timer>div{flex-wrap:wrap;gap:4px 8px}#timer #tl{order:-1;flex:1 0 100%}#timer .num{flex:1}#timer .btn{padding:6px 12px}.lang{max-width:104px}}
+@media(max-width:430px){#timer>div{flex-wrap:wrap;gap:4px 8px}#timer #tl{flex:1 1 calc(100% - 110px)}#timer .num{font-size:32px;min-width:80px}#timer .btn{flex:1 1 0;padding:6px 4px;font-size:14px}.lang{max-width:104px}}
 </style>
 <div id="timer" class="wrap" hidden><div role="timer"><span class="num" id="tt">0:00</span><span id="tl"></span><button class="btn" id="tp">Pause</button><button class="btn" id="tn">+15 s</button><button class="btn" id="tx" aria-label="Arrêter le chrono">Stop</button></div></div>
 <nav><div class="wrap" id="nav"></div></nav>
