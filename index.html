@@ -217,8 +217,9 @@ const HR=[['Cooper puis 3 × 6 min de 30/30','40 min en 1 min rapide, 4 min réc
 ['Cooper puis 3 × 6 min de 30/30','8 km chrono','200 à 800 m progressif, deux fois'],['60/30, 45/15 puis 30/30','8 km chrono','1000 m, 4 × 600 m, 1000 m'],['60/30, 45/15 puis 30/30','8 km chrono','10 × 200 m, 2000 m, 5 × 400 m'],['60/30, 45/15 puis 30/30','8 km chrono','1200 m et 2 × 300 m en alternance']];
 
 /* ---------- État ---------- */
-const KEY='roadToBooty_v1',DEF={his:'2026-12-08',her:'2026-12-29',venue:0,mode:0,sound:1,duo:1,log:{},done:{}};
+const KEY='roadToBooty_v1',DEF={his:'2026-12-28',her:'2026-12-28',venue:0,mode:0,sound:1,duo:1,log:{},done:{}};
 let S={...DEF};try{S={...DEF,...JSON.parse(localStorage.getItem(KEY)||'{}')}}catch(e){}
+if(S.his==='2026-12-08'&&S.her==='2026-12-29'){S.his=DEF.his;S.her=DEF.her} // première version : départ corrigé au lundi
 const save=()=>{try{localStorage.setItem(KEY,JSON.stringify(S))}catch(e){}};
 const $=id=>document.getElementById(id),V=$('view');
 const LG=window.RTB_LANG,tr=LG.tr,PWA=!!document.querySelector('link[rel=manifest]');
@@ -398,6 +399,7 @@ window.RTB={hisCycles,duo,PH,ABF,AB,E,BL,CA,lift,mins,at,hisOn,hint,dn,get S(){r
 }
 </script>
 <script>
+if('serviceWorker'in navigator){const had=navigator.serviceWorker.controller;let done=0;navigator.serviceWorker.addEventListener('controllerchange',()=>{if(had&&!done){done=1;location.reload()}})}
 if('serviceWorker'in navigator)addEventListener('load',()=>navigator.serviceWorker.register('service-worker.js',{updateViaCache:'none'}).catch(()=>{}));
 try{navigator.storage?.persist?.().catch(()=>{})}catch(e){}
 </script>
