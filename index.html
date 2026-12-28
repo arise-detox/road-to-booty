@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>Road to Booty</title>
-<meta name="claude:search" content="Application d'entraînement en français sur 16 semaines : fessiers, dos et abdos trois jours par semaine, cardio trois jours, un jour de repos. On ouvre la séance du jour, on coche ses séries, on note ses charges et on suit des chronos guidés, en salle ou à la maison. Chaque exercice a une démonstration animée. Fond framboise, accents pêche. Aussi appelée programme fessiers, workout planner, glute program.">
+<meta name="claude:search" content="Application d'entraînement en français sur 16 semaines : fessiers, dos et abdos trois jours par semaine, cardio trois jours, un jour de repos. On ouvre la séance du jour, on coche ses séries, on note ses charges et on suit des chronos guidés, en salle ou à la maison. En français, anglais et géorgien. Chaque exercice a une démonstration animée. Fond framboise, accents pêche. Aussi appelée programme fessiers, workout planner, glute program.">
 <meta name="theme-color" content="#380820">
 <meta name="robots" content="noindex,nofollow">
 <link rel="manifest" href="manifest.json">
@@ -40,10 +40,11 @@ header{background:var(--deep);padding-top:env(safe-area-inset-top,0px);border-bo
 header .wrap{display:flex;align-items:center;gap:12px;min-height:66px}
 header svg{width:44px;height:44px;flex:none}header h1{font-size:27px}
 header p{font-size:14px;color:var(--soft)}
+.lang{min-height:44px;border:1px solid var(--line);border-radius:11px;background:var(--card);padding:6px 8px;font-size:16px;max-width:118px;flex:none}
 </style>
 <header><div class="wrap">
 <svg viewBox="0 0 48 48" aria-hidden="true"><circle cx="24" cy="24" r="22" fill="#65193f" stroke="#ffb48c" stroke-width="3"/><path d="M24 15c-4-5-14-3-14 7 0 9 7 15 14 15s14-6 14-15c0-10-10-12-14-7z" fill="#ff9f7a"/><path d="M24 15c-4 6-4 14 0 22" fill="none" stroke="#c9435f" stroke-width="2.4" stroke-linecap="round"/><path d="M24 14c1-5 6-7 10-6-1 5-5 7-10 6z" fill="#9ccf7a"/></svg>
-<div><h1>ROAD TO BOOTY</h1><p id="sub">Fessiers, dos, abdos et cardio</p></div></div></header>
+<div style="flex:1"><h1 data-notr>ROAD TO BOOTY</h1><p id="sub"></p></div><select class="lang" id="lang" aria-label="Langue" data-notr><option value="fr">Français</option><option value="en">English</option><option value="ka">ქართული</option></select></div></header>
 
 <main class="wrap" id="view"></main>
 
@@ -92,7 +93,10 @@ nav .wrap{display:grid;grid-template-columns:repeat(4,1fr);padding:0 6px}nav but
 <nav><div class="wrap" id="nav"></div></nav>
 
 <dialog id="dlg" aria-labelledby="dt"><div class="row" style="justify-content:space-between;flex-wrap:nowrap"><h3 id="dt"></h3><button class="btn" id="dx" style="flex:none">Fermer</button></div><svg id="dg" class="big" role="img" aria-label="Démonstration animée"></svg><div class="two"><figure><svg id="d0" aria-hidden="true"></svg><figcaption>Départ</figcaption></figure><figure><svg id="d1" aria-hidden="true"></svg><figcaption>Arrivée</figcaption></figure></div><p id="dc"></p><p class="soft small">En orange : la zone qui travaille.</p><p id="dp" class="row"></p></dialog>
+<dialog id="install" aria-labelledby="it"><div class="row" style="justify-content:space-between;flex-wrap:nowrap;align-items:start"><h2 id="it" style="font-size:30px">Installe Road to Booty sur ton téléphone</h2><select class="lang" id="lang2" aria-label="Langue" data-notr><option value="fr">Français</option><option value="en">English</option><option value="ka">ქართული</option></select></div><p>Moins d’une minute, sans App Store. L’appli s’ouvre ensuite en plein écran et marche sans réseau.</p><div class="seg" style="margin-top:14px"><button data-os="0">iPhone</button><button data-os="1">Android</button></div><ol id="is"></ol><div class="row" style="margin-top:16px"><button class="btn main" id="ip" hidden>Installer maintenant</button><button class="btn" id="ix">Continuer sans l’installer</button></div></dialog>
+<style>#is{list-style:none;padding:0;margin:14px 0 0;display:grid;gap:10px}#is li{display:grid;grid-template-columns:54px minmax(0,1fr);gap:14px;align-items:center;background:var(--deep);border-radius:14px;padding:12px}#is svg{width:54px;height:54px;background:#fff3ec;border-radius:13px}#is b{display:block;font-size:17px;line-height:1.25}#is span{display:block;color:var(--soft);font-size:15px;line-height:1.35;margin-top:3px}</style>
 <script src="mouvements.js"></script>
+<script src="langues.js"></script>
 <script>
 {
 'use strict';
@@ -217,12 +221,19 @@ const KEY='roadToBooty_v1',DEF={his:'2026-12-08',her:'2026-12-29',venue:0,mode:0
 let S={...DEF};try{S={...DEF,...JSON.parse(localStorage.getItem(KEY)||'{}')}}catch(e){}
 const save=()=>{try{localStorage.setItem(KEY,JSON.stringify(S))}catch(e){}};
 const $=id=>document.getElementById(id),V=$('view');
+const LG=window.RTB_LANG,tr=LG.tr,PWA=!!document.querySelector('link[rel=manifest]');
+const LL=['fr','en','ka'],ask=new URLSearchParams(location.search).get('lang'),nav=(navigator.language||'fr').slice(0,2);
+function setLang(l){LG.set(l);document.documentElement.lang=l;$('lang').value=$('lang2').value=l;const m=document.querySelector('link[rel=manifest]');if(m)m.href=l==='fr'?'manifest.json':`manifest.${l}.json`}
+setLang(LL.includes(S.lang)?S.lang:LL.includes(ask)?ask:LL.includes(nav)?nav:nav==='fr'?'fr':'en');
 const esc=s=>String(s??'').replace(/[&<>"']/g,c=>'&#'+c.charCodeAt(0)+';');
 /* ---------- Dates : numéro de jour ---------- */
 const dn=s=>Math.round(Date.parse(s+'T00:00:00Z')/864e5),ds=n=>new Date(n*864e5).toISOString().slice(0,10);
 const today=()=>{const d=new Date();return Math.round(Date.UTC(d.getFullYear(),d.getMonth(),d.getDate())/864e5)};
-const fd=(n,o)=>new Intl.DateTimeFormat('fr-FR',{timeZone:'UTC',...o}).format(new Date(n*864e5));
-const long=n=>fd(n,{weekday:'long',day:'numeric',month:'long'}),cap=s=>s[0].toUpperCase()+s.slice(1);
+// géorgien écrit à la main : certains téléphones n'ont pas ces dates
+const KW=['კვირა','ორშაბათი','სამშაბათი','ოთხშაბათი','ხუთშაბათი','პარასკევი','შაბათი'],KS=['კვი','ორშ','სამ','ოთხ','ხუთ','პარ','შაბ'],KM=['იანვარი','თებერვალი','მარტი','აპრილი','მაისი','ივნისი','ივლისი','აგვისტო','სექტემბერი','ოქტომბერი','ნოემბერი','დეკემბერი'];
+const kaDate=(n,o)=>{const d=new Date(n*864e5),p=x=>String(x).padStart(2,'0'),w=o.weekday&&(o.weekday==='long'?KW:KS)[d.getUTCDay()];if(o.month==='2-digit')return p(d.getUTCDate())+'/'+p(d.getUTCMonth()+1);const r=[o.day&&d.getUTCDate(),o.month&&KM[d.getUTCMonth()],o.year&&d.getUTCFullYear()].filter(Boolean).join(' ');return[w,r].filter(Boolean).join(', ')};
+const fd=(n,o)=>LG.lang==='ka'?kaDate(n,o):new Intl.DateTimeFormat(LG.locale(),{timeZone:'UTC',...o}).format(new Date(n*864e5));
+const long=n=>fd(n,{weekday:'long',day:'numeric',month:'long'}),cap=s=>LG.lang==='ka'?s:s[0].toUpperCase()+s.slice(1);
 const mod=(a,b)=>((a%b)+b)%b;
 const at=n=>{const e=n-dn(S.her);return{w:Math.floor(e/7)+1,s:mod(e,7)}};
 const dateOf=(w,s)=>dn(S.her)+(w-1)*7+s;
@@ -234,7 +245,7 @@ const detail=(w,s)=>s===6?'Marche et étirements si tu en as envie':s%2?CA[w-1][
 function lift(w,s){const b=BL[Math.floor((w-1)/4)],k=(w-1)%4,f=(l,main)=>l.map((e,i)=>({id:e[0],n:k===3?Math.max(2,e[1]-1):e[1]+(k===2&&main&&i<2?1:0),lo:e[2],hi:e[3],rest:e[4],ss:e[5]}));const main=f(b[L(s)],1),sync=S.duo?duo(main,dateOf(w,s)):0;return{main,abs:f(b[L(s)+'a'],0),b,k,sync}}
 const figId=id=>E[id]?RTB_FIG.pick(id,S.venue):id;
 const pic=(id,name)=>{const f=figId(id),d=RTB_FIG.draw(f,0);return `<button class="pic" data-fig="${id}" data-name="${esc(name)}" aria-label="Voir le mouvement : ${esc(name)}"><svg viewBox="${d.vb}" data-f="${f}" data-i="${id}" aria-hidden="true">${d.html}</svg></button>`};
-const links=(id,name)=>{const f=S.venue&&E[id]&&PH[id+'H']!==undefined?PH[id+'H']:PH[id],u='https://raw.githubusercontent.com/yuhonas/free-exercise-db/main/exercises/'+f+'/';return `${f?`<a href="${u}0.jpg" target="_blank" rel="noopener">Photo du départ</a> &nbsp; <a href="${u}1.jpg" target="_blank" rel="noopener">Photo de l’arrivée</a> &nbsp; `:''}<a href="https://www.youtube.com/results?search_query=${encodeURIComponent(name+' technique')}" target="_blank" rel="noopener">Vidéos</a>`};
+const links=(id,name)=>{const f=S.venue&&E[id]&&PH[id+'H']!==undefined?PH[id+'H']:PH[id],u='https://raw.githubusercontent.com/yuhonas/free-exercise-db/main/exercises/'+f+'/';return `${f?`<a href="${u}0.jpg" target="_blank" rel="noopener">Photo du départ</a> &nbsp; <a href="${u}1.jpg" target="_blank" rel="noopener">Photo de l’arrivée</a> &nbsp; `:''}<a href="https://www.youtube.com/results?search_query=${encodeURIComponent(LG.lang==='fr'?name+' technique':tr(name,'en')+' form')}" target="_blank" rel="noopener">Vidéos</a>`};
 const mins=p=>Math.round(p.reduce((a,x)=>a+x[1],0)/60);
 const round=(x)=>x>=20?Math.round(x/2.5)*2.5:Math.max(1,Math.round(x));
 function hint(id,lo,hi,rir,light,w,s){ // charge conseillée d'après la dernière séance normale du même exercice, même lieu
@@ -272,7 +283,7 @@ function exo(e,i,w,s,x){
   const d=E[e.id],kg=d.kg[S.venue],name=S.venue?d.h:d.g,u=d.t?'s':'reps',h=kg?hint(e.id,e.lo,e.hi,x.b.r,x.k===3,w,s):null;
   const rows=Array.from({length:e.n},(_,j)=>{const k=`${w}-${s}-${i}-${j}`,v=S.log[k]||{};return `<div class="set ${kg?'':'nok'}"><b>${j+1}</b>${kg?`<label><input id="k${k}" data-f="kg" data-k="${k}" inputmode="decimal" autocomplete="off" aria-label="Charge série ${j+1}" value="${esc(v.kg??'')}" placeholder="${h?String(h.kg).replace('.',','):''}"><span>kg</span></label>`:''}<label><input id="r${k}" data-f="r" data-k="${k}" inputmode="numeric" autocomplete="off" aria-label="${d.t?'Secondes':'Répétitions'} série ${j+1}" value="${esc(v.r??'')}" placeholder="${e.hi}"><span>${u}</span></label><button data-set="${k}" class="${v.ok?'on':''}" aria-pressed="${!!v.ok}" aria-label="Série ${j+1} faite">✓</button></div>`}).join('');
   return `<section class="card ex"><div class="top">${pic(e.id,name)}<div><h3>${name}</h3><p class="meta">${e.n} × ${e.lo} à ${e.hi} ${d.t?'secondes':'reps'}${d.s?' par côté':''}<br>${e.ss?'Sans repos':`Repos ${e.rest>=60?clock(e.rest):e.rest+' s'}`}</p>${e.duo?`<p class="small soft">${e.duo%1?e.duo*2+' séries pour 2 séries de Pete':(e.duo===1?'1 série':e.duo+' séries')+' pour 1 série de Pete'}</p>`:''}</div></div>
-  ${h?`<p class="small soft">Dernière fois : ${String(h.top).replace('.',',')} kg × ${h.r}. Vise ${String(h.kg).replace('.',',')} kg.</p>`:kg?`<p class="small soft">Première fois : choisis une charge qui te laisse ${x.b.r+(x.k===3?2:0)} répétitions en réserve.</p>`:''}
+  ${h?`<p class="small soft">Dernière fois : ${String(h.top).replace('.',',')} kg × ${h.r}. Vise ${String(h.kg).replace('.',',')} kg.</p>`:kg?`<p class="small soft">Première fois : choisis une charge qui te laisse ${x.b.r+(x.k===3?2:0)} répétition${x.b.r+(x.k===3?2:0)>1?'s':''} en réserve.</p>`:''}
   <details><summary>Technique</summary><p>${d.c}</p><p>${links(e.id,name)}</p></details>${rows}${e.ss?'<p class="link">Enchaîne directement avec l’exercice suivant.</p>':''}</section>`}
 function session(){
   const[w,s]=cur,n=dateOf(w,s),h=hisOn(n),k=kind(s),d=S.done[w+'-'+s];
@@ -304,21 +315,30 @@ function draw(){const g=$('ch');if(!g)return;const p=pts(chart),W=g.clientWidth,
 function settings(){const h=dn(S.her),n=today(),base=n-mod(n-dn(S.his),7),o=new Set([h]);for(let i=-4;i<=6;i++)o.add(base+i*7);
   return `<h2 style="margin-top:22px">Réglages</h2><section class="card"><h3>Calendrier commun</h3><p class="soft">Le renfo tombe les jours de force de Pete, le cardio ses jours de course, le repos en même temps.</p><div class="fields"><label for="his">Début du cycle de Pete dans Road to GI<input type="date" id="his" value="${S.his}"></label><label for="her">Début de Road to Booty<select id="her">${[...o].sort((a,b)=>a-b).map(d=>`<option value="${ds(d)}" ${d===h?'selected':''}>${cap(fd(d,{weekday:'long',day:'numeric',month:'long',year:'numeric'}))}</option>`).join('')}</select></label></div><p class="soft small" style="margin-top:12px">Si Pete décale son cycle, change sa date ici : les jours se recalent tout seuls.</p></section>
   <section class="card"><h3>Chrono</h3><div class="row" style="margin-top:12px"><button class="btn" id="snd">Bips : ${S.sound?'activés':'coupés'}</button><button class="btn" id="tst">Tester le son</button></div></section>
-  <section class="card"><h3>Sauvegarde</h3><p class="soft">Tes données restent dans ce navigateur. Copie-les de temps en temps dans tes notes.</p><div class="row" style="margin-top:12px"><button class="btn main" id="cp">Copier ma sauvegarde</button></div><div class="fields"><label for="imp">Restaurer : colle une sauvegarde<textarea id="imp" rows="3"></textarea></label></div><div class="row" style="margin-top:12px"><button class="btn" id="imb">Restaurer</button><button class="btn" id="rst">${arm==='rst'?'Appuie encore pour tout effacer':'Tout effacer'}</button></div><p id="msg" role="status" style="margin-top:10px;font-weight:700"></p></section>
+  ${PWA&&!alone()?'<section class="card"><h3>Installation</h3><div class="row" style="margin-top:12px"><button class="btn" id="how">Voir comment installer l’appli</button></div></section>':''}<section class="card"><h3>Sauvegarde</h3><p class="soft">Tes données restent dans ce navigateur. Copie-les de temps en temps dans tes notes.</p><div class="row" style="margin-top:12px"><button class="btn main" id="cp">Copier ma sauvegarde</button></div><div class="fields"><label for="imp">Restaurer : colle une sauvegarde<textarea id="imp" rows="3"></textarea></label></div><div class="row" style="margin-top:12px"><button class="btn" id="imb">Restaurer</button><button class="btn" id="rst">${arm==='rst'?'Appuie encore pour tout effacer':'Tout effacer'}</button></div><p id="msg" role="status" style="margin-top:10px;font-weight:700"></p></section>
   <section class="card"><h3>À savoir</h3><p>Une douleur vive ou qui dure : arrête l’exercice. En cas de grossesse, de blessure ou de reprise après un problème de santé, demande d’abord l’avis d’un médecin.</p></section>`}
+/* ---------- Notice d'installation ---------- */
+const UA=navigator.userAgent,IOS=/iPhone|iPad|iPod/.test(UA)||(/Macintosh/.test(UA)&&navigator.maxTouchPoints>1),AND=/Android/.test(UA),INAPP=/FBAN|FBAV|FB_IAB|Instagram|Line\/|Snapchat|TikTok|GSA\//.test(UA)||(IOS&&!/Safari\//.test(UA));
+const alone=()=>navigator.standalone===true||matchMedia('(display-mode:standalone)').matches;
+let os=AND?1:0,bip=null;addEventListener('beforeinstallprompt',e=>{e.preventDefault();bip=e;$('ip').hidden=os!==1});
+const ic={s:'<circle cx="27" cy="27" r="17" fill="none" stroke="#33061c" stroke-width="3"/><path d="M35 19l-5 11-11 5 5-11z" fill="#ff5f8f"/>',p:'<path d="M20 23h-5v20h24V23h-5M27 33V9M20 16l7-7 7 7" fill="none" stroke="#33061c" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>',a:'<rect x="12" y="12" width="30" height="30" rx="8" fill="none" stroke="#33061c" stroke-width="3"/><path d="M27 20v14M20 27h14" stroke="#ff5f8f" stroke-width="3.5" stroke-linecap="round"/>',c:'<path d="M13 28l9 9 19-20" fill="none" stroke="#ff5f8f" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/>',m:'<g fill="#33061c"><circle cx="27" cy="14" r="3.6"/><circle cx="27" cy="27" r="3.6"/><circle cx="27" cy="40" r="3.6"/></g>',b:'<path d="M27 17c-4-6-16-4-16 9 0 11 9 19 16 19s16-8 16-19c0-13-12-15-16-9z" fill="#ff9f7a"/><path d="M27 17c-4 7-4 19 0 28" fill="none" stroke="#c23a5e" stroke-width="2.6"/><path d="M27 16c1-6 7-9 13-7-2 6-7 9-13 7z" fill="#8cc56b"/>'};
+function steps_(){const A=[[...(INAPP&&IOS?[['s','Ouvre ce lien dans Safari.','Tu es dans une autre appli : touche ··· ou l’icône de boussole, puis ouvre la page dans Safari.']]:[]),['p','Touche Partager.','C’est le carré avec une flèche vers le haut. Tu ne le vois pas ? Touche d’abord ··· en bas de l’écran.'],['a','Touche « Sur l’écran d’accueil ».','Fais défiler la liste vers le bas si besoin. En anglais : Add to Home Screen.'],['c','Touche « Ajouter ».','C’est en haut à droite. Si « Ouvrir comme app web » s’affiche, laisse-le activé.'],['b','Ouvre l’appli avec l’icône pêche.','Fais-le avant de noter tes charges : l’appli installée démarre à zéro.']],
+[...(INAPP?[['s','Ouvre ce lien dans Chrome.','']]:[]),['m','Touche le menu ⋮ en haut à droite.',''],['a','Touche « Installer l’application ».','Ou « Ajouter à l’écran d’accueil », selon le téléphone.'],['b','Ouvre l’appli avec l’icône pêche.','']]][os];
+  $('is').innerHTML=A.map(([i,b,t])=>`<li><svg viewBox="0 0 54 54" aria-hidden="true">${ic[i]}</svg><div><b>${b}</b>${t?`<span>${t}</span>`:''}</div></li>`).join('');for(const b of $('install').querySelectorAll('[data-os]')){const on=+b.dataset.os===os;b.className=on?'on':'';b.setAttribute('aria-pressed',on)}$('ip').hidden=!(os===1&&bip);LG.dom($('install'))}
+const stopText=()=>{if(tm){$('tn').textContent=tr(tm.g?'Passer':'+15 s');$('tp').textContent=tr(tm.pa?'Reprendre':'Pause')}};
 let back='home';
-function render(keep){const y=scrollY;V.innerHTML={home,program,session,track,settings}[page]();$('nav').innerHTML=[['home','Aujourd’hui'],['program','Programme'],['track','Suivi'],['settings','Réglages']].map(([p,l])=>`<button data-go="${p}" class="${p===(page==='session'?back:page)?'on':''}">${l}</button>`).join('');const t=T();$('sub').textContent=t.w<1?`Départ le ${fd(dn(S.her),{day:'numeric',month:'long'})}`:t.w>16?'Programme terminé':`Semaine ${t.w} sur 16, bloc ${BL[Math.floor((t.w-1)/4)].n}`;draw();scrollTo(0,keep?y:0)}
+function render(keep){const y=scrollY;V.innerHTML={home,program,session,track,settings}[page]();$('nav').innerHTML=[['home','Aujourd’hui'],['program','Programme'],['track','Suivi'],['settings','Réglages']].map(([p,l])=>`<button data-go="${p}" class="${p===(page==='session'?back:page)?'on':''}">${l}</button>`).join('');const t=T();$('sub').textContent=t.w<1?`Départ le ${fd(dn(S.her),{day:'numeric',month:'long'})}`:t.w>16?'Programme terminé':`Semaine ${t.w} sur 16, bloc ${BL[Math.floor((t.w-1)/4)].n}`;LG.dom(document.body);draw();scrollTo(0,keep?y:0)}
 /* ---------- Chrono ---------- */
 let ac,tm=null,lock;
 const clock=s=>{s=Math.max(0,Math.ceil(s));return `${Math.floor(s/60)}:${String(s%60).padStart(2,'0')}`};
 const wake=()=>{try{ac??=new(window.AudioContext||window.webkitAudioContext)();ac.resume()}catch(e){}};
 function beep(f=880,d=.16){if(!S.sound||!ac)return;try{const o=ac.createOscillator(),g=ac.createGain(),t=ac.currentTime;o.frequency.value=f;g.gain.setValueAtTime(.35,t);g.gain.exponentialRampToValueAtTime(.001,t+d);o.connect(g).connect(ac.destination);o.start(t);o.stop(t+d)}catch(e){}}
-function start(p,guided){wake();stop();tm={p,i:0,end:Date.now()+p[0][1]*1000,g:guided,last:99};tm.iv=setInterval(tick,200);$('timer').hidden=false;$('tn').textContent=guided?'Passer':'+15 s';$('tp').textContent='Pause';try{navigator.wakeLock?.request('screen').then(l=>{if(tm)lock=l;else l.release()}).catch(()=>{})}catch(e){}if(guided)beep(1200,.4);tick()}
+function start(p,guided){wake();stop();tm={p,i:0,end:Date.now()+p[0][1]*1000,g:guided,last:99};tm.iv=setInterval(tick,200);$('timer').hidden=false;$('tn').textContent=tr(guided?'Passer':'+15 s');$('tp').textContent=tr('Pause');try{navigator.wakeLock?.request('screen').then(l=>{if(tm)lock=l;else l.release()}).catch(()=>{})}catch(e){}if(guided)beep(1200,.4);tick()}
 function stop(){if(tm)clearInterval(tm.iv);tm=null;$('timer').hidden=true;try{lock?.release()}catch(e){}lock=null}
 function next(over=0){tm.i++;if(tm.i>=tm.p.length){const g=tm.g;stop();beep(1200,.7);if(g)setTimeout(()=>beep(1500,.8),350);return false}tm.end=Date.now()+tm.p[tm.i][1]*1000-over;tm.last=99;return true}
 function tick(){if(!tm||tm.pa)return;let l=tm.end-Date.now(),ch=0;while(l<=0){if(!next(-l))return;ch=1;l=tm.end-Date.now()}if(ch)beep(tm.p[tm.i][2]==='r'?620:1200,.45);const s=Math.ceil(l/1000);if(s<=3&&s<tm.last&&!ch)beep(880,.1);tm.last=s;paint(l/1000)}
-function paint(s){$('tt').textContent=clock(s);const a=tm.p[tm.i],b=tm.p[tm.i+1];$('tl').textContent=a[0]+(tm.g&&b?`, puis ${b[0].toLowerCase()}`:'')}
-$('tp').onclick=()=>{if(!tm)return;wake();if(tm.pa){tm.end=Date.now()+tm.pa;tm.pa=0}else tm.pa=Math.max(1,tm.end-Date.now());$('tp').textContent=tm.pa?'Reprendre':'Pause'};
+function paint(s){$('tt').textContent=clock(s);const a=tm.p[tm.i],b=tm.p[tm.i+1];const L=LG.lang,n=b&&tm.g?tr(b[0]):'';$('tl').textContent=tr(a[0])+(n?({fr:', puis ',en:', then ',ka:', შემდეგ '})[L]+n.toLowerCase():'')}
+$('tp').onclick=()=>{if(!tm)return;wake();if(tm.pa){tm.end=Date.now()+tm.pa;tm.pa=0}else tm.pa=Math.max(1,tm.end-Date.now());$('tp').textContent=tr(tm.pa?'Reprendre':'Pause')};
 $('tn').onclick=()=>{if(!tm)return;if(tm.g){const w=tm.pa;tm.pa=0;if(next()){beep(1200,.3);if(w)tm.pa=tm.p[tm.i][1]*1000;paint(tm.p[tm.i][1])}}else{if(tm.pa)tm.pa+=15e3;else tm.end+=15e3;paint((tm.pa||tm.end-Date.now())/1000)}};
 $('tx').onclick=stop;
 /* ---------- Actions ---------- */
@@ -328,6 +348,7 @@ document.addEventListener('input',ev=>{const t=ev.target;if(t.dataset.f){const k
 document.addEventListener('change',ev=>{const t=ev.target;
   if(t.id==='his'&&/^\d{4}-\d\d-\d\d$/.test(t.value)){S.his=t.value;let d=mod(dn(S.his)-dn(S.her),7);if(d>3)d-=7;S.her=ds(dn(S.her)+d);save();wk=Math.min(16,Math.max(1,T().w));render(1)}
   if(t.id==='her'){S.her=t.value;save();wk=Math.min(16,Math.max(1,T().w));render(1)}
+  if(t.id==='lang'||t.id==='lang2'){S.lang=t.value;save();setLang(t.value);steps_();stopText();render(1)}
   if(t.id==='cx'){chart=t.value;draw()}});
 document.addEventListener('click',ev=>{const b=ev.target.closest('button');if(!b)return;const d=b.dataset,ck=cur&&cur.join('-');
   if(b.id!=='rst')arm='';
@@ -337,6 +358,10 @@ document.addEventListener('click',ev=>{const b=ev.target.closest('button');if(!b
   else if(d.venue){S.venue=+d.venue;save();render(1)}
   else if(d.duo){S.duo=+d.duo;save();render(1)}
   else if(d.fig)openFig(d.fig,d.name);
+  else if(d.os){os=+d.os;steps_()}
+  else if(b.id==='ix'){S.inst=1;save();$('install').close()}
+  else if(b.id==='ip'){bip?.prompt();bip?.userChoice.then(c=>{if(c.outcome==='accepted')$('install').close()}).catch(()=>{});bip=null;$('ip').hidden=true}
+  else if(b.id==='how'){steps_();$('install').showModal()}
   else if(b.id==='dx')$('dlg').close();
   else if(d.mode){S.mode=+d.mode;save();render(1)}
   else if(d.set){const k=d.set,{e,x}=spec(k),v=S.log[k]={ex:e.id,hi:e.hi,l:x.k===3?1:0,...S.log[k],v:S.venue,d:today()};v.ok=v.ok?0:1;
@@ -349,9 +374,9 @@ document.addEventListener('click',ev=>{const b=ev.target.closest('button');if(!b
   else if(b.id==='again'){const n=today();S.her=ds(n+mod(dn(S.his)-n,7));S.done={};S.log={};save();wk=1;render()}
   else if(b.id==='snd'){S.sound=S.sound?0:1;save();render(1)}
   else if(b.id==='tst'){wake();beep(1200,.4)}
-  else if(b.id==='cp'){const t=JSON.stringify(S),ok=()=>$('msg').textContent='Copié. Colle-le dans tes notes.',ko=()=>{$('imp').value=t;$('imp').select();$('msg').textContent='Copie le texte affiché dans la case.'};try{navigator.clipboard.writeText(t).then(ok,ko)}catch(e){ko()}}
-  else if(b.id==='imb'){try{const o=JSON.parse($('imp').value);if(!o||typeof o.log!=='object'||typeof o.done!=='object'||!o.log||!o.done||isNaN(dn(o.her))||isNaN(dn(o.his)))throw 0;S={...DEF,...o};save();render(1);$('msg').textContent='Sauvegarde restaurée.'}catch(e){$('msg').textContent='Ce texte n’est pas une sauvegarde Road to Booty.'}}
-  else if(b.id==='rst'){if(arm==='rst'){S={...DEF,his:S.his,her:S.her,log:{},done:{}};save();arm='';render(1);$('msg').textContent='Tout est effacé.'}else{arm='rst';render(1)}}
+  else if(b.id==='cp'){const t=JSON.stringify(S),ok=()=>$('msg').textContent=tr('Copié. Colle-le dans tes notes.'),ko=()=>{$('imp').value=t;$('imp').select();$('msg').textContent=tr('Copie le texte affiché dans la case.')};try{navigator.clipboard.writeText(t).then(ok,ko)}catch(e){ko()}}
+  else if(b.id==='imb'){try{const o=JSON.parse($('imp').value);if(!o||typeof o.log!=='object'||typeof o.done!=='object'||!o.log||!o.done||isNaN(dn(o.her))||isNaN(dn(o.his)))throw 0;S={...DEF,...o};save();render(1);$('msg').textContent=tr('Sauvegarde restaurée.')}catch(e){$('msg').textContent=tr('Ce texte n’est pas une sauvegarde Road to Booty.')}}
+  else if(b.id==='rst'){if(arm==='rst'){S={...DEF,his:S.his,her:S.her,log:{},done:{}};save();arm='';render(1);$('msg').textContent=tr('Tout est effacé.')}else{arm='rst';render(1)}}
 });
 /* ---------- Démonstrations animées ---------- */
 const calm=matchMedia('(prefers-reduced-motion:reduce)'),ease=x=>x*x*(3-2*x);
@@ -362,12 +387,13 @@ function anim(ms){requestAnimationFrame(anim);if(document.hidden||calm.matches||
   if($('dlg').open&&dl){put($('dg'),dl.f,phase(dl.id,ms));return}
   for(const g of V.querySelectorAll('.pic svg')){const r=g.getBoundingClientRect();if(r.bottom>0&&r.top<innerHeight)g.innerHTML=RTB_FIG.draw(g.dataset.f,phase(g.dataset.i,ms)).html}}
 requestAnimationFrame(anim);
-function openFig(id,name){const f=figId(id),e=E[id]||{c:{mtn:'Mains sous les épaules, ramène un genou puis l’autre vers la poitrine sans lever les fesses.',legH:E.leg.c}[id]||''};dl={id,f};$('dt').textContent=name;put($('dg'),f,1);put($('d0'),f,0);put($('d1'),f,1);$('dc').textContent=e.c;$('dp').innerHTML=links(id,name);$('dlg').showModal()}
+function openFig(id,name){const f=figId(id),e=E[id]||{c:{mtn:'Mains sous les épaules, ramène un genou puis l’autre vers la poitrine sans lever les fesses.',legH:E.leg.c}[id]||''};dl={id,f};$('dt').textContent=name;put($('dg'),f,1);put($('d0'),f,0);put($('d1'),f,1);$('dc').textContent=e.c;$('dp').innerHTML=links(id,name);LG.dom($('dlg'));$('dlg').showModal()}
 $('dlg').addEventListener('click',e=>{if(e.target===$('dlg'))$('dlg').close()});
 let shown=today();document.addEventListener('visibilitychange',()=>{if(!document.hidden&&today()!==shown){shown=today();if(page==='home')render()}});
 let rw=0;const ro=new ResizeObserver(()=>{if(V.clientWidth!==rw){rw=V.clientWidth;draw()}});ro.observe(V);
 render();
 /* point d'accès pour les tests */
+if(PWA&&(IOS||AND)&&!alone()&&!S.inst){steps_();$('install').showModal()}
 window.RTB={hisCycles,duo,PH,ABF,AB,E,BL,CA,lift,mins,at,hisOn,hint,dn,get S(){return S}};
 }
 </script>
